@@ -31,3 +31,6 @@ Run build.cmd with Visual Studio x64 C++ tools to run the rules tests and build 
 See [port credits](LICENSE.port) and [third-party notices](LICENSES) for Kerosene, worldsmith, ViceHook and related contributions.
 
 
+## Image Dump
+
+<img width="3440" height="1440" alt="vodka_AQtAAhEgwC" src="https://github.com/user-attachments/assets/d4bb5d27-3023-43b2-9275-91739b9a2ad3" />
