@@ -34,3 +34,4 @@ See [port credits](LICENSE.port) and [third-party notices](LICENSES) for Kerosen
 ## Image Dump
 
 <img width="3440" height="1440" alt="vodka_AQtAAhEgwC" src="https://github.com/user-attachments/assets/d4bb5d27-3023-43b2-9275-91739b9a2ad3" />
+<img width="3440" height="1440" alt="vodka_4oPQKPVayg" src="https://github.com/user-attachments/assets/af7c707c-46ce-4023-87a1-aef0c97d4cbd" />
