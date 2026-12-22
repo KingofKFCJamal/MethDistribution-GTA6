@@ -28,13 +28,15 @@ int main(){
  CHECK(GetCurrentDirectoryW(MAX_PATH,dir)&&GetTempFileNameW(dir,L"MDT",0,file));
  Settings settings;
  settings.read(file);
- CHECK(settings.saturation&&settings.proximity&&settings.sounds&&settings.relocation);
- for(int mask=0;mask<16;++mask){
+ CHECK(settings.saturation&&settings.proximity&&settings.sounds&&settings.relocation&&settings.starScaling);
+ for(int mask=0;mask<32;++mask){
     CHECK(WritePrivateProfileStringW(L"MethDistribution",L"MarketSaturation",mask&1?L"1":L"0",file));
     CHECK(WritePrivateProfileStringW(L"MethDistribution",L"PoliceProximity",mask&2?L"1":L"0",file));
     CHECK(WritePrivateProfileStringW(L"MethDistribution",L"PagerSounds",mask&4?L"1":L"0",file));
     CHECK(WritePrivateProfileStringW(L"MethDistribution",L"Relocation",mask&8?L"1":L"0",file));
+    CHECK(WritePrivateProfileStringW(L"MethDistribution",L"PoliceStarScaling",mask&16?L"1":L"0",file));
     settings.read(file);
+    CHECK(settings.starScaling==bool(mask&16));
     CHECK(settings.saturation==bool(mask&1)&&settings.proximity==bool(mask&2)&&settings.sounds==bool(mask&4)&&settings.relocation==bool(mask&8));
  }
  CHECK(DeleteFileW(file));
@@ -130,6 +132,7 @@ int main(){
     session.stock=1;session.ambushed=true;session.relocate=false;
     order.buyerAtWindow=true;order.now+=4000;
     CHECK(session.tick(order).cash==210 && session.sales==n);
+    CHECK(policeTarget(n,false)==1&&policeTarget(n,true)==intensity(n));
     CHECK(intensity(session.sales)==(n>=40?5:1+n/10));
     CHECK(session.ambushed==(n%10!=0));
  }
@@ -183,6 +186,7 @@ int main(){
  }
  CHECK(cook>100&&cook<300&&sale>70&&sale<260&&gang>200&&gang<400);
 }
+
 
 
 

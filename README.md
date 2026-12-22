@@ -1,6 +1,6 @@
 # Meth Distribution - Walter White Mod
 
-**v1.0.0 | GTA6 story mode | Windows x64 | ViceHook 0.16.0**
+**v1.0.1 | GTA6 story mode | Windows x64 | ViceHook 0.16.0**
 
 Drive the 1978 Journey, park to cook a batch and find a busy street to sell it. Customers walk up to either side of the RV. Each region has its own prices and rival gangs.
 
@@ -22,9 +22,12 @@ Stay parked for three seconds to start cooking. Moving interrupts the 45-second 
 
 The first sale of the session starts a 90-150 second rival timer. Changing regions preserves the countdown and selects the new local crew. Each eligible check has a 30% chance of dispatching crews. Every ten confirmed session sales increases the response size up to five crews.
 
+Set PoliceStarScaling=0 in MethDistribution.ini to keep police requests at one star. Existing wanted levels are never reduced. The default is 1, which adds a star every ten sales up to five.
+
 ## Building and testing
 
 Run build.cmd with Visual Studio x64 C++ tools to run the rules tests and build build/MethDistribution.asi with the bundled SDK. See [gameplay notes](README.txt) for settings and limitations. The latest gauge and encounter changes still need in-game verification.
 
 See [port credits](LICENSE.port) and [third-party notices](LICENSES) for Kerosene, worldsmith, ViceHook and related contributions.
+
 

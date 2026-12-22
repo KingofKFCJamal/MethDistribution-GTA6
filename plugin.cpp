@@ -347,7 +347,7 @@ void script(){
  options.read(modFile(L"MethDistribution.ini"));
  run.seed=DWORD(GetTickCount64())^GetCurrentProcessId();
  char configLine[150];
- sprintf_s(configLine,"MethDistribution: MarketSaturation=%d PoliceProximity=%d PagerSounds=%d Relocation=%d",options.saturation,options.proximity,options.sounds,options.relocation);
+ sprintf_s(configLine,"MethDistribution: MarketSaturation=%d PoliceProximity=%d PagerSounds=%d Relocation=%d PoliceStarScaling=%d",options.saturation,options.proximity,options.sounds,options.relocation,options.starScaling);
  logLine(configLine);
  HudVisibility hud;
  Time messageAt=0;
@@ -441,7 +441,7 @@ void script(){
     if(!run.active){overlay::endSession();cleanup();message=false;continue;}
 
     if(e.police){
-       int stars=std::min(intensity(run.sales),PLAYER::GET_MAX_WANTED_LEVEL());
+       int stars=std::min(policeTarget(run.sales,options.starScaling),PLAYER::GET_MAX_WANTED_LEVEL());
        sprintf_s(trace,"MethDistribution: police source=%s before=%d target=%d cap=%d",nearCop?"officer":e.cash?"sale":"cook",PLAYER::GET_PLAYER_WANTED_LEVEL(p),stars,PLAYER::GET_MAX_WANTED_LEVEL());
        logLine(trace);
        if(stars>0)PLAYER::VI_RAISE_PLAYER_WANTED_LEVEL(p,stars);
@@ -489,6 +489,7 @@ BOOL WINAPI DllMain(HMODULE m,DWORD reason,LPVOID){
  if(reason==DLL_PROCESS_DETACH){scriptUnregister(m);keyboardHandlerUnregister(onKey);}
  return TRUE;
 }
+
 
 
 

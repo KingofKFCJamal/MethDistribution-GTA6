@@ -51,6 +51,7 @@ struct Events {
 };
 constexpr int maxTeams=5;
 constexpr int intensity(int sales){return sales>=40?maxTeams:1+sales/10;}
+constexpr int policeTarget(int sales,bool scaling){return scaling?intensity(sales):1;}
 struct Service {
     bool active{}, stationary{}, cooking{}, warned{}, relocate{}, ambushed{};
     int stock{}, region{},sales{};
@@ -144,6 +145,7 @@ struct Service {
     }
 };
 }
+
 
 
 

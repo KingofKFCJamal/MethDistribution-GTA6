@@ -32,3 +32,4 @@ During relocation the HUD shows the closest neighboring region and straight-line
 Relocation=0 disables forced moves from police and market saturation, border guidance and relocation pager alerts. Random police heat and earlier market price alerts remain independent. With saturation on, the midpoint bottoms out at 20% of the regional base and sales continue.
 Journey fuel gauge appears at bottom right while driving, including outside service. Stop within 10 m of a pump or mapped gas station and press R. The gauge reads the game tank, warns at 20% and 10%, and confirms the refill from a fresh reading.
 
+PoliceStarScaling=1 increases the requested wanted level every ten session sales. Set it to 0 to request one star without lowering an existing wanted level. Crew scaling remains independent. The rival timer persists across region changes until service ends.
