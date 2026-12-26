@@ -6,6 +6,7 @@
 #include <vector>
 #include "main.h"
 #include "natives.h"
+#include "RunnerApi.h"
 #include "model.h"
 #include "MenuVisibility.h"
 #include "rules.h"
@@ -252,12 +253,24 @@ bool officer(Ped e){
  return (current&&GET_PED_RELATIONSHIP_GROUP_HASH(e)==cop)||
         (original&&GET_PED_RELATIONSHIP_GROUP_DEFAULT_HASH(e)==cop);
 }
+// Use the nearby-ped native when a runner lacks the world pool service.
+static int nearbyPool(Ped player, Entity* out, int cap){
+ int n=worldGetAll(VH_WORLD_PEDS,out,cap);
+ if(n>=0)return std::min(n,cap);
+ if(!nativeExists(0x8173B594DC070A03ull)||cap<=0)return 0;
+ alignas(16) Any result[8]{};
+ GET_PED_NEARBY_PEDS(player,Any(result),-1);
+ uint64_t base=result[0],count=0;
+ if(!base||base>UINT64_MAX-40||!wallet::peek(base+16,&count,8)||!count||count>512)return 0;
+ int size=std::min(cap,int(count));
+ return wallet::peek(base+40,out,size*sizeof(Entity))?size:0;
+}
 bool policeNear(Ped player,V center,Time now){
  static Time checked;
  if(run.cooking&&now-checked<200)return false;
  checked=now;
  static Entity peds[2048];
- int n=std::min(2048,worldGetAll(VH_WORLD_PEDS,peds,2048));
+ int n=std::min(2048,nearbyPool(player,peds,2048));
  for(int j=0;j<n;++j){
     auto e=peds[j];
     if(e!=player&&exists(e)&&distance3(pos(e),center)<=20.f&&!IS_ENTITY_DEAD(e)&&officer(e))return true;
@@ -312,7 +325,7 @@ bool customer(Ped player,Time now,int base){
  if(now-scanned<1200)return false;
  scanned=now;
  static Entity pool[2048];
- int count=std::min(2048,worldGetAll(VH_WORLD_PEDS,pool,2048));
+ int count=std::min(2048,nearbyPool(player,pool,2048));
  const V center=pos(rv);
  float best=customerRadius+1.f;
  for(int j=0;j<count;++j){
@@ -483,8 +496,22 @@ BOOL WINAPI DllMain(HMODULE m,DWORD reason,LPVOID){
     DisableThreadLibraryCalls(m);
     keyboardHandlerRegister(onKey);
     unloadHandlerRegister(m,[](){cleanup();roof::shutdown();});
-    scriptRegister(m,script);
-    scriptRegisterAdditionalThread(m,draw);
+    scriptRegister(m, [](){
+        // Some hosts start fibers before the native table is populated.
+        // Bound the delay for hosts without this particular timer hash.
+        for (int tries=0; tries<120 && !nativeExists(0x582C0998B0981713ull); ++tries)
+            scriptWait(0);
+        logLine("MethDistribution: runner preview entering script");
+        script();
+    });
+    scriptRegister(m, [](){
+        // Some hosts start fibers before the native table is populated.
+        // Bound the delay for hosts without this particular timer hash.
+        for (int tries=0; tries<120 && !nativeExists(0x582C0998B0981713ull); ++tries)
+            scriptWait(0);
+        logLine("MethDistribution: runner preview entering draw");
+        draw();
+    });
  }
  if(reason==DLL_PROCESS_DETACH){scriptUnregister(m);keyboardHandlerUnregister(onKey);}
  return TRUE;
